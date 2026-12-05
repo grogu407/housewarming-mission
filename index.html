@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASSIFIED SURPRISE INCOMING... 🕵️‍♀️🎉</title>
+    <!-- Importing cinematic/military futuristic fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <!-- Importing Confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle, #151922 0%, #080a0e 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Share Tech Mono', monospace;
+            color: #fff;
+        }
+
+        /* Sci-Fi Scanner Grid Backdrop */
+        .cyber-grid {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(18, 24, 38, 0.4) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(18, 24, 38, 0.4) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Atmospheric Glows */
+        .neon-glow {
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(242, 140, 40, 0.12) 0%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            pointer-events: none;
+            transition: all 0.8s ease;
+        }
+
+        #cyber-container {
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            perspective: 1500px;
+            padding: 20px;
+        }
+
+        /* Briefing Section before clicking */
+        .briefing-box {
+            background: rgba(14, 18, 28, 0.85);
+            border: 2px solid #f28c28;
+            box-shadow: 0 0 30px rgba(242, 140, 40, 0.3), inset 0 0 20px rgba(242, 140, 40, 0.1);
+            padding: 40px 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            color: #f28c28;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(242, 140, 40, 0.5);
+        }
+
+        /* CUSTOM SPECIAL INSERT - KHUN YAN WAN PHANG */
+        .badge-insert {
+            color: #ffd700;
+            font-size: 1.15rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+            display: inline-block;
+            border: 1px dashed rgba(255, 215, 0, 0.4);
+            padding: 6px 14px;
+            border-radius: 4px;
+            animation: dangerBlink 1.4s infinite ease-in-out;
+        }
+
+        @keyframes dangerBlink {
+            0%, 100% { opacity: 0.85; transform: scale(0.98); border-color: rgba(255, 215, 0, 0.3); }
+            50% { opacity: 1; transform: scale(1.02); border-color: rgba(255, 215, 0, 0.8); }
+        }
+
+        p {
+            font-size: 1rem;
+            color: #a0aec0;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            border-bottom: 1px dashed rgba(242, 140, 40, 0.2);
+            padding-bottom: 20px;
+        }
+
+        /* Giant Futuristic Activation Button */
+        .activate-btn {
+            background: linear-gradient(135deg, #f28c28, #d35400);
+            color: #fff;
+            border: 2px solid #ffd700;
+            padding: 18px 45px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(242, 140, 40, 0.6);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+
+        .activate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(242, 140, 40, 0.9);
+            letter-spacing: 4px;
+        }
+
+        /* Scanner Scanline overlay effect on Button */
+        .activate-btn::after {
+            content: '';
+            position: absolute;
+            top: -100%; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.35), transparent);
+            animation: scan 2.5s infinite linear;
+        }
+
+        @keyframes scan {
+            0% { top: -100%; }
+            50%, 100% { top: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.95; }
+            50% { transform: scale(1.02); opacity: 1; }
+        }
+
+        /* Voucher Image Reveal Frame */
+        /* PORTRAIT OPTIMIZATION FOR MOBILE (Tall ratio scaling) */
+        .voucher-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.05) rotateX(70deg);
+            width: 95%;
+            max-width: 500px;
+            aspect-ratio: 3/4;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 10;
+            transition: all 1.3s cubic-bezier(0.19, 1, 0.22, 1);
+            border-radius: 8px;
+            box-shadow: 0 0 80px rgba(242, 140, 40, 0.6);
+            border: 4px solid #f28c28;
+        }
+
+        .voucher-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 4px;
+        }
+
+        /* THE COVER: Calibration over the value badge on the vertical (3:4) poster */
+        .reveal-cover {
+            position: absolute;
+            top: 70%;
+            left: 20%;
+            width: 60%;
+            height: 10.5%;
+            background: linear-gradient(135deg, #1b2230 0%, #0d121c 100%);
+            border: 2px solid #f28c28;
+            box-shadow: 0 0 20px rgba(242, 140, 40, 0.5);
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 12;
+            transition: all 0.4s ease;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .reveal-cover:hover {
+            border-color: #ffd700;
+            box-shadow: 0 0 35px rgba(254, 215, 0, 0.8);
+            transform: scale(1.015);
+        }
+
+        /* Interactive pulse overlay */
+        .reveal-cover-text {
+            color: #f28c28;
+            font-size: 3vw;
+            letter-spacing: 0.15vw;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(242,140,40,0.6);
+            animation: warningPulse 1.2s infinite ease-in-out;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        /* Small screen responsive limits */
+        @media (min-width: 500px) {
+            .reveal-cover-text {
+                font-size: 14px;
+            }
+        }
+
+        /* Tiny details to make the cover fit on the sci-fi hud */
+        .reveal-cover::before, .reveal-cover::after {
+            content: 'LOCK';
+            position: absolute;
+            font-size: 1.5vw;
+            color: rgba(242, 140, 40, 0.4);
+            letter-spacing: 1px;
+        }
+        @media (min-width: 500px) {
+            .reveal-cover::before, .reveal-cover::after {
+                font-size: 8px;
+            }
+        }
+        .reveal-cover::before { top: 5px; left: 10px; }
+        .reveal-cover::after { bottom: 5px; right: 10px; }
+
+        @keyframes warningPulse {
+            0%, 100% { opacity: 0.8; transform: scale(0.98); color: #f28c28; }
+            50% { opacity: 1; transform: scale(1); color: #ffd700; }
+        }
+
+        /* Scramble / Decrypted Transition */
+        .reveal-cover.unlocked {
+            transform: scale(0.2);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Open State Animations */
+        .active-state .briefing-box {
+            opacity: 0;
+            transform: scale(0.3) rotateX(-90deg);
+            pointer-events: none;
+        }
+
+        .active-state .neon-glow {
+            width: 1200px;
+            height: 1200px;
+            background: radial-gradient(circle, rgba(242, 140, 40, 0.3) 0%, rgba(0,0,0,0) 70%);
+        }
+
+        .active-state .voucher-container {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1) rotateX(0deg);
+            animation: cinematic-entrance 1.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        /* Cinema / Hologram fade-in effect */
+        @keyframes cinematic-entrance {
+            0% { transform: translate(-50%, 40%) scale(0.1) rotateX(45deg); filter: brightness(4) blur(10px); }
+            45% { filter: brightness(2) blur(2px); }
+            100% { transform: translate(-50%, -50%) scale(1) rotateX(0); filter: brightness(1) blur(0); }
+        }
+
+        /* System reboot alert text */
+        .hud-overlay {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: rgba(242, 140, 40, 0.5);
+            pointer-events: none;
+            display: none;
+        }
+
+        .active-state .hud-overlay {
+            display: block;
+            animation: blink 0.5s infinite steps(2);
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Close / Return Button */
+        .close-btn {
+            position: absolute;
+            bottom: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(14, 18, 28, 0.95);
+            border: 1px solid #f28c28;
+            color: #f28c28;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 15;
+        }
+
+        .active-state .close-btn {
+            opacity: 1;
+            bottom: -40px;
+        }
+
+        .close-btn:hover {
+            background: #f28c28;
+            color: #0c0f17;
+            box-shadow: 0 0 15px rgba(242, 140, 40, 0.5);
+        }
+
+        /* MUSIC CONTROLLER BADGE */
+        .mute-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(14, 18, 28, 0.85);
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 10px 18px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 50;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            display: none;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .active-state .mute-btn {
+            display: flex;
+        }
+
+        .mute-btn:hover {
+            background: #ffd700;
+            color: #0c0f17;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.8);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cyber-grid"></div>
+    <div class="neon-glow" id="glow"></div>
+
+    <!-- PRE-RECORDED HOLLYWOOD CHRISTMAS SPY TRACK -->
+    <audio id="hollywood-theme" loop preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2012/2012-84.wav" type="audio/wav">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+
+    <button class="mute-btn" id="audio-toggle" onclick="toggleAudios()">🔊 MUSIC ON</button>
+
+    <div id="cyber-container">
+        <!-- Live status at top of the digital lock screen -->
+        <div class="hud-overlay">▲ TRANSMISSION SECURED ▲ ACTIVATE COMPLETE ▲</div>
+
+        <!-- Before click: classified box -->
+        <div class="briefing-box" id="briefing">
+            <h2>CLASSIFIED INCOMING</h2>
+            <div class="badge-insert">⚠️ KHUN YAN WAN PHANG ⚠️</div>
+            <p>CONGRATULATIONS ON THE NEW HOME!<br><br>WE'VE PREPARED AN EXTREMELY CRITICAL SURPRISE MISSION FOR YOUR NEW SPACE.<br><br>SYSTEM READY. AUTHORIZATION CONFIRMED.</p>
+            <button class="activate-btn" id="activate-mission-btn" onclick="engageMission()">ACTIVATE MISSION 🚀</button>
+        </div>
+
+        <!-- After click: surprise reveal -->
+        <div class="voucher-container" id="voucher-frame">
+            <!-- Cover that shields 'VALUE 600 SGD' -->
+            <div class="reveal-cover" id="cover" onclick="revealValue(event)">
+                <div class="reveal-cover-text">🔒 DECRYPT DATA 🔒</div>
+            </div>
+
+            <!-- Vertical 3:4 Voucher Image -->
+            <img src="voucher.png" alt="Mission: Housewarming - Vertical Housewarming Gift Voucher">
+            <button class="close-btn" onclick="resetMission(event)">◀ COVERT RESET</button>
+        </div>
+    </div>
+
+    <script>
+        let isMuted = false;
+        let audioCtx = null;
+        let spyMusic = null;
+
+        function initAudio() {
+            if (!spyMusic) {
+                spyMusic = document.getElementById('hollywood-theme');
+            }
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function engageMission() {
+            const container = document.getElementById('cyber-container');
+            if (!container) return;
+
+            // Always open the voucher view first
+            container.classList.add('active-state');
+
+            try {
+                initAudio();
+                playCyberLaunch();
+            } catch (e) {
+                console.log("Synth skipped:", e);
+            }
+
+            try {
+                startSurpriseSoundtrack();
+            } catch (e) {
+                console.log("Soundtrack skipped:", e);
+            }
+
+            try {
+                detonateConfetti(0.6);
+            } catch (e) {
+                console.log("Confetti skipped:", e);
+            }
+        }
+
+        function toggleAudios() {
+            try {
+                initAudio();
+            } catch (e) {}
+
+            const btn = document.getElementById('audio-toggle');
+            isMuted = !isMuted;
+
+            if (isMuted) {
+                if (btn) btn.innerHTML = "🔇 MUTED";
+                if (spyMusic) spyMusic.volume = 0;
+            } else {
+                if (btn) btn.innerHTML = "🔊 MUSIC ON";
+                if (spyMusic) {
+                    spyMusic.volume = 0.5;
+                    spyMusic.play().catch(e => console.log("Interactive trigger failure:", e));
+                }
+            }
+        }
+
+        function revealValue(event) {
+            if (event) event.stopPropagation();
+            const cover = document.getElementById('cover');
+            if (!cover || cover.classList.contains('unlocked')) return;
+
+            cover.classList.add('unlocked');
+
+            try {
+                playDecryptionSuccess();
+            } catch (e) {}
+
+            try {
+                detonateConfetti(0.5);
+            } catch (e) {}
+        }
+
+        function resetMission(event) {
+            if (event) event.stopPropagation();
+            const container = document.getElementById('cyber-container');
+            const cover = document.getElementById('cover');
+            if (container) container.classList.remove('active-state');
+            if (cover) cover.classList.remove('unlocked');
+
+            if (spyMusic) {
+                try {
+                    spyMusic.pause();
+                    spyMusic.currentTime = 0;
+                } catch (e) {}
+            }
+        }
+
+        function startSurpriseSoundtrack() {
+            if (!spyMusic) return;
+            spyMusic.volume = isMuted ? 0 : 0.5;
+            if (!isMuted) {
+                const playPromise = spyMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Interactive playback failed:", error);
+                        const btn = document.getElementById('audio-toggle');
+                        if (btn) btn.innerHTML = "🔊 TAP FOR MUSIC";
+                    });
+                }
+            }
+        }
+
+        function detonateConfetti(yPosition) {
+            if (typeof confetti !== 'function') return;
+
+            confetti({
+                particleCount: 160,
+                spread: 100,
+                origin: { y: yPosition },
+                colors: ['#f28c28', '#ffd700', '#ff0055', '#4d4dff']
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0 },
+                    colors: ['#f28c28', '#ffd700', '#ffffff']
+                });
+            }, 300);
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 80,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1 },
+                    colors: ['#f28c28', '#ffd700', '#ffffff']
+                });
+            }, 450);
+        }
+
+        function playCyberLaunch() {
+            if (!audioCtx) return;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.4);
+
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.5);
+
+            setTimeout(() => {
+                if (!audioCtx) return;
+                const osc2 = audioCtx.createOscillator();
+                const gain2 = audioCtx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(600, audioCtx.currentTime);
+                osc2.frequency.exponentialRampToValueAtTime(1600, audioCtx.currentTime + 0.5);
+
+                gain2.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+
+                osc2.connect(gain2);
+                gain2.connect(audioCtx.destination);
+                osc2.start();
+                osc2.stop(audioCtx.currentTime + 0.65);
+            }, 150);
+        }
+
+        function playDecryptionSuccess() {
+            if (!audioCtx) return;
+
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((freq, idx) => {
+                setTimeout(() => {
+                    if (!audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                }, idx * 80);
+            });
+        }
+    </script>
+</body>
+</html>
